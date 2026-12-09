@@ -5,6 +5,7 @@ import TermCard from '../../components/TermCard'
 import { db, auth } from '../../services/firebase'
 import { collection, getDocs } from 'firebase/firestore'
 import { toggleFavorite, getFavoritesSet } from '../../services/terms'
+import { termoCorresponde } from '../../utils/termos'
 
 export default function Home({ navigation }) {
   const [search, setSearch] = React.useState('')
@@ -40,14 +41,7 @@ export default function Home({ navigation }) {
     return unsubscribe
   }, [navigation])
 
-  const filtered = terms.filter((t) => {
-    if (!search) return true
-    const q = search.toLowerCase()
-    return (
-      (t.cientifico || '').toLowerCase().includes(q) ||
-      (t.populares || []).some((p) => (p || '').toLowerCase().includes(q))
-    )
-  })
+  const filtered = terms.filter((t) => termoCorresponde(t, search))
 
   const stats = {
     total: terms.length,

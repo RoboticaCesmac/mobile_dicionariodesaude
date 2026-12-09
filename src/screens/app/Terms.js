@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { auth } from '../../services/firebase';
 import TermCard from '../../components/TermCard';
 import { getFavoritesSet, toggleFavorite, getTerms } from '../../services/terms';
+import { termoCorresponde } from '../../utils/termos';
 
 export default function Terms(){
   const navigation = useNavigation();
@@ -61,9 +62,7 @@ export default function Terms(){
 
   const filtered = terms.filter(t => {
     // Filtro de busca
-    const matchesSearch = !search || 
-      (t.cientifico||'').toLowerCase().includes(search.toLowerCase()) || 
-      (t.populares||[]).some(p=>(p||'').toLowerCase().includes(search.toLowerCase()));
+    const matchesSearch = termoCorresponde(t, search);
     
     if (!matchesSearch) return false;
 
