@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { auth } from '../../services/firebase';
 import TermCard from '../../components/TermCard';
 import { getFavoritesSet, toggleFavorite, getTerms } from '../../services/terms';
-import { termoCorresponde } from '../../utils/termos';
+import { termoCorresponde, compararRecentes } from '../../utils/termos';
 
 export default function Terms(){
   const navigation = useNavigation();
@@ -112,10 +112,8 @@ export default function Terms(){
   // Ordenar os resultados filtrados
   const sortedFiltered = [...filtered].sort((a, b) => {
     if (orderBy === 'recent') {
-      // Assumindo que termos têm um campo 'createdAt' ou similar
-      const dateA = a.createdAt?.toDate?.() || new Date(0);
-      const dateB = b.createdAt?.toDate?.() || new Date(0);
-      return dateB - dateA;
+      // atualizadoEm (AAAA-MM-DD) é o campo de data que o painel grava
+      return compararRecentes(a, b);
     } else {
       // Para relevância, pode ordenar por favoritos, visualizações, etc.
       return 0;
