@@ -3,6 +3,7 @@ import React from 'react'
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
 import Card from './Card'
 import { Ionicons } from '@expo/vector-icons'
+import { nomesDoCard } from '../utils/termos'
 
 /**
  * Props:
@@ -14,11 +15,8 @@ import { Ionicons } from '@expo/vector-icons'
 export default function TermCard({ term, isFav, onToggleFav, onPress }) {
   const chips = term?.tags || term?.areas || []
   
-  // Se não tiver nome científico, usa o primeiro nome popular como título
-  const titulo = term?.cientifico || (term?.populares?.[0]) || 'Termo sem nome'
-  const subtitulo = term?.cientifico && term?.populares?.length 
-    ? term.populares.join(', ')
-    : (term?.populares?.length > 1 ? term.populares.slice(1).join(', ') : null)
+  // Título = nome científico (ou o 1º popular, se não houver); embaixo, os nomes populares
+  const { titulo, populares } = nomesDoCard(term)
 
   return (
     <Card style={{ marginBottom: 12 }}>
@@ -31,8 +29,11 @@ export default function TermCard({ term, isFav, onToggleFav, onPress }) {
           style={{ flex: 1, paddingRight: 12 }}
         >
           <Text style={styles.title}>{titulo}</Text>
-          {!!subtitulo && (
-            <Text style={styles.subtitle}>{subtitulo}</Text>
+          {populares.length > 0 && (
+            <Text style={styles.subtitle}>
+              <Text style={styles.popularLabel}>Popular: </Text>
+              {populares.join(', ')}
+            </Text>
           )}
         </TouchableOpacity>
 
@@ -88,6 +89,7 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 16, fontWeight: '700', color: '#111827' },
   subtitle: { color: '#6B7280', marginTop: 4 },
+  popularLabel: { color: '#4F46E5', fontWeight: '700' },
   chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   chip: {
     backgroundColor: '#EEF2FF',

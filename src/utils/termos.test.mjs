@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 // O app é "type": "commonjs", mas o código-fonte usa `export` (o Metro/Babel converte).
 // Aqui carregamos o arquivo como módulo ES sem mexer na configuração do app.
 const src = readFileSync(new URL('./termos.js', import.meta.url), 'utf8')
-const { normalizar, termoCorresponde } = await import('data:text/javascript,' + encodeURIComponent(src))
+const { normalizar, termoCorresponde, nomesDoCard } = await import('data:text/javascript,' + encodeURIComponent(src))
 
 test('normalizar tira acento, maiúscula e espaços', () => {
   assert.equal(normalizar('  Cefaléia '), 'cefaleia')
@@ -36,4 +36,23 @@ test('normalizar funciona sem String.prototype.normalize', () => {
   } finally {
     String.prototype.normalize = original
   }
+})
+
+test('card: científico no título e populares embaixo', () => {
+  assert.deepEqual(
+    nomesDoCard({ cientifico: 'Cefaleia', populares: ['dor de cabeça', 'enxaqueca'] }),
+    { titulo: 'Cefaleia', populares: ['dor de cabeça', 'enxaqueca'] },
+  )
+})
+
+test('card: sem científico, 1º popular vira título', () => {
+  assert.deepEqual(nomesDoCard({ cientifico: '', populares: ['Cobreiro'] }), { titulo: 'Cobreiro', populares: [] })
+})
+
+test('card: travessão conta como sem científico', () => {
+  assert.deepEqual(nomesDoCard({ cientifico: '—', populares: ['A', 'B'] }), { titulo: 'A', populares: ['B'] })
+})
+
+test('card: termo vazio', () => {
+  assert.deepEqual(nomesDoCard({}), { titulo: 'Termo sem nome', populares: [] })
 })

@@ -25,3 +25,15 @@ export function termoCorresponde(termo, busca) {
   if (normalizar(termo?.cientifico).includes(q)) return true
   return (termo?.populares || []).some(p => normalizar(p).includes(q))
 }
+
+/**
+ * Nomes exibidos no card: título (científico, ou o 1º popular se não houver)
+ * e os nomes populares que não viraram título.
+ */
+export function nomesDoCard(termo) {
+  const cientifico = String(termo?.cientifico ?? '').trim()
+  const populares = (termo?.populares || []).map(p => String(p ?? '').trim()).filter(Boolean)
+  if (cientifico && cientifico !== '—') return { titulo: cientifico, populares }
+  if (populares.length) return { titulo: populares[0], populares: populares.slice(1) }
+  return { titulo: 'Termo sem nome', populares: [] }
+}
