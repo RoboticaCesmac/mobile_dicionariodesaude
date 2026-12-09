@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 // O app é "type": "commonjs", mas o código-fonte usa `export` (o Metro/Babel converte).
 // Aqui carregamos o arquivo como módulo ES sem mexer na configuração do app.
 const src = readFileSync(new URL('./termos.js', import.meta.url), 'utf8')
-const { normalizar, termoCorresponde, nomesDoCard } = await import('data:text/javascript,' + encodeURIComponent(src))
+const { normalizar, termoCorresponde, nomesDoCard, formatarData, compararRecentes } = await import('data:text/javascript,' + encodeURIComponent(src))
 
 test('normalizar tira acento, maiúscula e espaços', () => {
   assert.equal(normalizar('  Cefaléia '), 'cefaleia')
@@ -55,4 +55,19 @@ test('card: travessão conta como sem científico', () => {
 
 test('card: termo vazio', () => {
   assert.deepEqual(nomesDoCard({}), { titulo: 'Termo sem nome', populares: [] })
+})
+
+test('formatarData: AAAA-MM-DD vira DD/MM/AAAA', () => {
+  assert.equal(formatarData('2026-09-22'), '22/09/2026')
+  assert.equal(formatarData(''), null)
+  assert.equal(formatarData(undefined), null)
+})
+
+test('compararRecentes: atualizadoEm mais novo primeiro, sem data por último', () => {
+  const termos = [
+    { id: 'a', atualizadoEm: '2026-09-22' },
+    { id: 'sem' },
+    { id: 'b', atualizadoEm: '2026-12-09' },
+  ]
+  assert.deepEqual([...termos].sort(compararRecentes).map(t => t.id), ['b', 'a', 'sem'])
 })

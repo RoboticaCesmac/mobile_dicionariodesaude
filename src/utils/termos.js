@@ -37,3 +37,14 @@ export function nomesDoCard(termo) {
   if (populares.length) return { titulo: populares[0], populares: populares.slice(1) }
   return { titulo: 'Termo sem nome', populares: [] }
 }
+
+/** '2026-09-22' → '22/09/2026'; vazio → null. */
+export function formatarData(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ''))
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : null
+}
+
+/** Para sort(): atualizadoEm (AAAA-MM-DD) mais recente primeiro; termos sem data vão para o fim. */
+export function compararRecentes(a, b) {
+  return String(b?.atualizadoEm ?? '').localeCompare(String(a?.atualizadoEm ?? ''))
+}

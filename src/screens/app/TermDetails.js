@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons'
 import { useFocusEffect } from '@react-navigation/native'
 import { toggleFavorite, getFavoritesSet } from '../../services/terms'
 import Card from '../../components/Card'
+import { formatarData } from '../../utils/termos'
 
 export default function TermDetails({ route }){
   const { termId, term: termFromList, isFavorite } = route.params || {}
@@ -71,7 +72,7 @@ export default function TermDetails({ route }){
   const chips    = [term.area, term.categoria].filter(Boolean)  // mesmos campos que o painel grava (igual ao card)
   const descr    = term.descricao || term.descricão || term.description || 'Sem descrição.'
   const status   = term.status || 'Verificado'
-  const revisado = term.revisadoEm || '01/01/2025'  // ajuste se tiver campo de data
+  const revisado = formatarData(term.atualizadoEm) || '—'  // atualizadoEm é o campo que o painel grava
   
   // Debug: verificar dados do Firestore
   console.log('Termo do Firestore:', term)
