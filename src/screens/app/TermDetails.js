@@ -68,7 +68,7 @@ export default function TermDetails({ route }){
 
   const titulo   = term.cientifico || '—'
   const subtit   = (term.populares || []).join(', ')
-  const chips    = term.tags || term.areas || ['Medicina','Exames']  // adapte às suas chaves
+  const chips    = [term.area, term.categoria].filter(Boolean)  // mesmos campos que o painel grava (igual ao card)
   const descr    = term.descricao || term.descricão || term.description || 'Sem descrição.'
   const status   = term.status || 'Verificado'
   const revisado = term.revisadoEm || '01/01/2025'  // ajuste se tiver campo de data
