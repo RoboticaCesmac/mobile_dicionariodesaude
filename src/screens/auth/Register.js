@@ -51,7 +51,7 @@ export default function Register({ navigation }) {
         <Input icon='lock-closed' placeholder='Confirmar senha' value={confirm} onChangeText={setConfirm} secure style={{ marginTop: 12 }} />
         <Text style={{ color: '#DC2626', marginTop: 6 }}>* Sua senha precisa ter no mínimo 8 caracteres e 1 número.</Text>
         {error ? <Text style={{ color: '#DC2626', marginTop: 6 }}>{error}</Text> : null}
-        <Button title='Entrar' onPress={handleRegister} loading={loading} style={{ marginTop: 16 }} />
+        <Button title='Cadastrar' onPress={handleRegister} loading={loading} style={{ marginTop: 16 }} />
         <View style={{ alignItems: 'center', marginTop: 16 }}>
           <Text>Ao entrar, você concorda com nossos <Text style={{ color: '#1D4ED8' }}>termos de uso</Text> e <Text style={{ color: '#1D4ED8' }}>política de privacidade</Text>.</Text>
         </View>
