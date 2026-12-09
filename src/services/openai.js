@@ -1,12 +1,17 @@
 const { ChatOpenAI } = require('@langchain/openai')
 const { HumanMessage, SystemMessage } = require('@langchain/core/messages')
 
-const OPENAI_API_KEY = process.env.EXPO_PUBLIC_OPENAI_API_KEY
+// Servidor de IA compatível com a API da OpenAI (hoje: Ollama do CITEC).
+// Configurado no .env: EXPO_PUBLIC_AI_BASE_URL, EXPO_PUBLIC_AI_API_KEY, EXPO_PUBLIC_AI_MODEL.
+const AI_BASE_URL = process.env.EXPO_PUBLIC_AI_BASE_URL
+const AI_API_KEY = process.env.EXPO_PUBLIC_AI_API_KEY
+const AI_MODEL = process.env.EXPO_PUBLIC_AI_MODEL || 'qwen2.5:1.5b'
 
 const llm = new ChatOpenAI({
-    apiKey: OPENAI_API_KEY,
-    modelName: 'gpt-4o-mini',
-    maxTokens: 800
+    apiKey: AI_API_KEY,
+    model: AI_MODEL,
+    maxTokens: 800,
+    configuration: { baseURL: AI_BASE_URL },
 })
 
 
@@ -55,7 +60,7 @@ Responda de forma natural, empática e útil!`);
     ];
 
     console.log('Chamando llm.invoke com', messages.length, 'mensagens');
-    console.log('API Key presente?', !!OPENAI_API_KEY);
+    console.log('API Key presente?', !!AI_API_KEY);
     
     const response = await llm.invoke(messages);
     
