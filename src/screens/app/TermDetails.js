@@ -83,7 +83,12 @@ export default function TermDetails({ route }){
         <View style={{ flexDirection:'row', alignItems:'center', justifyContent:'space-between' }}>
           <View style={{ flex:1, paddingRight:12 }}>
             <Text style={{ fontSize:18, fontWeight:'800', color:'#111827' }}>{titulo}</Text>
-            {!!subtit && <Text style={{ color:'#6B7280', marginTop:2 }}>{subtit}</Text>}
+            {!!subtit && (
+              <Text style={{ color:'#6B7280', marginTop:2 }}>
+                <Text style={{ color:'#4F46E5', fontWeight:'700' }}>Popular: </Text>
+                {subtit}
+              </Text>
+            )}
           </View>
 
           {/* coração de favorito */}
