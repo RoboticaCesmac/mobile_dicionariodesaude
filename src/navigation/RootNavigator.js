@@ -84,6 +84,8 @@ export default function RootNavigator() {
           headerTitle: () => (
             <TermHeader term={route.params?.term} />
           ),
+          // No Android o padrão é alinhar à esquerda; centraliza como no iOS
+          headerTitleAlign: 'center',
           headerStyle: { 
             backgroundColor: '#F9FAFB',
             shadowColor: '#000',
