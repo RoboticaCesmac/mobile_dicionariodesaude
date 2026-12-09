@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
-import { initializeAuth } from 'firebase/auth'
+import { initializeAuth, getReactNativePersistence } from 'firebase/auth'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -14,9 +15,11 @@ const firebaseConfig = {
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 
 if (!globalThis.__AUTH_INSTANCE__) {
-  // Fallback: initialize auth without React Native persistence.
-  // This uses in-memory persistence (won't persist between app restarts).
-  globalThis.__AUTH_INSTANCE__ = initializeAuth(app)
+  // Guarda a sessão no aparelho (AsyncStorage): o usuário continua logado
+  // depois de fechar o app, até clicar em Sair.
+  globalThis.__AUTH_INSTANCE__ = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage),
+  })
 }
 
 export const auth = globalThis.__AUTH_INSTANCE__
